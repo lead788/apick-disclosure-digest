@@ -1,0 +1,25 @@
+{
+  "name": "apick-disclosure-digest",
+  "version": "1.0.0",
+  "description": "전자공시 다이제스트 — 고유번호와 기간을 주면 공시 목록을 표로 만들어 날짜순으로 정리합니다.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "disclosure-digest": "bin/disclosure-digest.mjs"
+  },
+  "scripts": {
+    "test": "node --test",
+    "start": "node bin/disclosure-digest.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "apick",
+    "korean-api",
+    "disclosure",
+    "finance"
+  ],
+  "author": "APICK",
+  "homepage": "https://apick.app"
+}

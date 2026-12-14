@@ -1,0 +1,96 @@
+{
+  "id": "apick-disclosure-digest",
+  "bin": "disclosure-digest",
+  "title": "전자공시 다이제스트",
+  "description": "고유번호와 기간을 주면 공시 목록을 표로 만들어 날짜순으로 정리합니다.",
+  "usage": "<파일.txt|값...>",
+  "input": {
+    "type": "lines",
+    "normalize": "trim"
+  },
+  "options": [
+    {
+      "name": "start",
+      "help": "시작일 YYYYMMDD"
+    },
+    {
+      "name": "end",
+      "help": "종료일 YYYYMMDD"
+    },
+    {
+      "name": "type",
+      "help": "공시 유형 코드"
+    }
+  ],
+  "steps": [
+    {
+      "id": "main",
+      "endpoint": "/rest/dart_disclosure",
+      "params": {
+        "corpCode": "{input}",
+        "startDate": "{opt.start}",
+        "endDate": "{opt.end}",
+        "pblntfTy": "{opt.type}"
+      }
+    }
+  ],
+  "columns": [
+    {
+      "name": "접수번호",
+      "path": [
+        "rcept_no",
+        "rceptNo"
+      ]
+    },
+    {
+      "name": "회사",
+      "path": [
+        "corp_name",
+        "corpName"
+      ]
+    },
+    {
+      "name": "보고서",
+      "path": [
+        "report_nm",
+        "reportNm"
+      ]
+    },
+    {
+      "name": "접수일",
+      "path": [
+        "rcept_dt",
+        "rceptDt"
+      ],
+      "fmt": "date"
+    },
+    {
+      "name": "제출인",
+      "path": [
+        "flr_nm",
+        "flrNm"
+      ]
+    }
+  ],
+  "rows": {
+    "path": [
+      "items"
+    ]
+  },
+  "summary": [
+    {
+      "type": "count_by",
+      "col": "보고서",
+      "title": "보고서별"
+    }
+  ],
+  "watch": {
+    "key": [
+      "접수번호"
+    ],
+    "fields": [
+      "보고서"
+    ],
+    "markFirstRun": true
+  }
+}
