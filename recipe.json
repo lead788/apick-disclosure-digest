@@ -36,60 +36,50 @@
   ],
   "columns": [
     {
-      "name": "접수번호",
+      "name": "접수일",
       "path": [
-        "rcept_no",
-        "rceptNo"
-      ]
+        "receipt_at"
+      ],
+      "fmt": "date"
     },
     {
       "name": "회사",
       "path": [
-        "corp_name",
-        "corpName"
+        "corp_name"
+      ]
+    },
+    {
+      "name": "유형",
+      "path": [
+        "event_type"
       ]
     },
     {
       "name": "보고서",
       "path": [
-        "report_nm",
-        "reportNm"
-      ]
-    },
-    {
-      "name": "접수일",
-      "path": [
-        "rcept_dt",
-        "rceptDt"
-      ],
-      "fmt": "date"
-    },
-    {
-      "name": "제출인",
-      "path": [
-        "flr_nm",
-        "flrNm"
+        "report_name"
       ]
     }
   ],
   "rows": {
     "path": [
-      "items"
+      "timeline"
     ]
   },
   "summary": [
     {
       "type": "count_by",
-      "col": "보고서",
-      "title": "보고서별"
+      "col": "유형",
+      "title": "유형별"
     }
   ],
   "watch": {
     "key": [
-      "접수번호"
+      "접수일",
+      "보고서"
     ],
     "fields": [
-      "보고서"
+      "유형"
     ],
     "markFirstRun": true
   }
